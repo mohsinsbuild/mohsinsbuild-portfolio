@@ -423,27 +423,83 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 3500);
   }
 
-  // 4. RyanCV Tab Switching Engine (+ Hash Support)
+  // 4. RyanCV Tab Switching Engine (+ Clean URL / History API + Hash Support)
   const tabButtons = document.querySelectorAll(".nav-tab-btn[data-tab]");
   const tabPanels = document.querySelectorAll(".tab-panel");
-  function activateTab(targetTab) {
-    tabButtons.forEach(b => b.classList.toggle("active-tab", b.getAttribute("data-tab") === targetTab));
-    tabPanels.forEach(p => p.classList.toggle("active-panel", p.id === `tab-${targetTab}`));
-  }
-  tabButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const targetTab = btn.getAttribute("data-tab");
-      activateTab(targetTab);
-      if (window.innerWidth <= 1180) {
-        const contentCard = document.querySelector(".ryancv-content-card");
-        if (contentCard) contentCard.scrollIntoView({ behavior: "smooth" });
+
+  const TAB_TO_PATH = {
+    about: "/",
+    resume: "/resume",
+    works: "/works",
+    contact: "/contact"
+  };
+
+  const PATH_TO_TAB = {
+    "/": "about",
+    "/about": "about",
+    "/resume": "resume",
+    "/works": "works",
+    "/projects": "works",
+    "/contact": "contact"
+  };
+
+  const TAB_TITLES = {
+    about: "Mohsin Waheed — Senior Web Developer & Technical SEO Specialist",
+    resume: "Resume — Mohsin Waheed",
+    works: "Works & Case Studies — Mohsin Waheed",
+    contact: "Contact — Mohsin Waheed"
+  };
+
+  function activateTab(targetTab, { pushUrl = false, scrollMobile = false } = {}) {
+    const tab = TAB_TO_PATH[targetTab] ? targetTab : "about";
+
+    tabButtons.forEach(b => b.classList.toggle("active-tab", b.getAttribute("data-tab") === tab));
+    tabPanels.forEach(p => p.classList.toggle("active-panel", p.id === `tab-${tab}`));
+
+    if (TAB_TITLES[tab]) {
+      document.title = TAB_TITLES[tab];
+    }
+
+    if (pushUrl) {
+      const targetPath = TAB_TO_PATH[tab];
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState({ tab }, "", targetPath);
       }
+    }
+
+    if (scrollMobile && window.innerWidth <= 1180) {
+      const contentCard = document.querySelector(".ryancv-content-card");
+      if (contentCard) contentCard.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const targetTab = btn.getAttribute("data-tab");
+      activateTab(targetTab, { pushUrl: true, scrollMobile: true });
     });
   });
-  const hash = window.location.hash.replace("#", "");
-  if (hash === "works" || hash === "projects") activateTab("works");
-  if (hash === "resume") activateTab("resume");
-  if (hash === "contact") activateTab("contact");
+
+  window.addEventListener("popstate", (event) => {
+    const cleanPath = window.location.pathname.replace(/\/+$/, "") || "/";
+    const tabFromState = event.state && event.state.tab;
+    const resolvedTab = tabFromState || PATH_TO_TAB[cleanPath] || "about";
+    activateTab(resolvedTab, { pushUrl: false, scrollMobile: false });
+  });
+
+  const initialPath = window.location.pathname.replace(/\/+$/, "") || "/";
+  const hash = window.location.hash.replace("#", "").toLowerCase();
+  const hashToTab = {
+    about: "about",
+    resume: "resume",
+    works: "works",
+    projects: "works",
+    contact: "contact"
+  };
+
+  const initialTab = PATH_TO_TAB[initialPath] || hashToTab[hash] || "about";
+  activateTab(initialTab, { pushUrl: false, scrollMobile: false });
 
   // 5. Portfolio Category Filter Engine
   const filterPills = document.querySelectorAll(".filter-pill");
@@ -474,7 +530,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     detailContainer.innerHTML = `
       <div class="cs-back-row">
-        <a href="index.html#works" class="btn-card-action" style="width: auto; padding: 9px 20px; border-radius: 9999px;">
+        <a href="/works" class="btn-card-action" style="width: auto; padding: 9px 20px; border-radius: 9999px;">
           <i class="fa-solid fa-arrow-left"></i> Back to All Projects
         </a>
         ${project.liveUrl && project.liveUrl !== "#" ? `<a href="${project.liveUrl}" target="_blank" class="btn-card-action btn-highlight" style="width: auto; padding: 9px 20px; border-radius: 9999px;">Visit Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ""}
@@ -541,7 +597,7 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
 
       <div style="text-align: center;">
-        <a href="index.html#contact" class="btn-card-action btn-highlight" style="width: auto; padding: 12px 30px; border-radius: 9999px; font-size: 13px;">
+        <a href="/contact" class="btn-card-action btn-highlight" style="width: auto; padding: 12px 30px; border-radius: 9999px; font-size: 13px;">
           Discuss a Similar Project &rarr;
         </a>
       </div>
