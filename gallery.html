@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Awards &amp; Events Gallery — Mohsin Waheed</title>
+  <meta name="description" content="Awards, speaking moments, and industry events featuring Mohsin Waheed." />
+
+  <link rel="icon" type="image/jpeg" href="assets/images/profile.jpg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Cyber Mesh Background (Matches Portfolio) -->
+  <div class="tech-cyber-mesh-bg"></div>
+
+  <div class="gallery-page-wrapper">
+
+    <!-- Top Navigation Bar -->
+    <div class="gallery-topbar">
+      <a href="/" class="gallery-back-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Back to Portfolio</span>
+      </a>
+      <span class="gallery-count-pill">
+        <i class="fa-solid fa-camera-retro"></i> AWARDS &amp; EVENTS
+      </span>
+    </div>
+
+    <!-- Header Section -->
+    <header class="gallery-hero-header">
+      <div class="sub-header-tag-pill">
+        <i class="fa-solid fa-crown"></i> VERIFIED MOMENTS
+      </div>
+      <h1>Events, Awards &amp; <span class="highlight-lead">Highlights</span></h1>
+      <p>Real-world recognition, industry summits, and milestones beyond the screen.</p>
+    </header>
+
+    <!-- Gallery Grid (Apni pictures assets/images/gallery/ mein upload karein) -->
+    <section class="gallery-cards-grid">
+
+      <!-- CARD 1: Summit 2026 Award -->
+      <article class="gallery-card card-gold" onclick="openLightbox(this)">
+        <div class="gallery-img-wrap">
+          <img src="assets/images/gallery/summit-2026.jpg" alt="Summit 2026 Award Ceremony Islamabad" loading="lazy">
+          <span class="gallery-badge badge-gold"><i class="fa-solid fa-trophy"></i> AWARD</span>
+        </div>
+        <div class="gallery-card-body">
+          <h3>Summit 2026 — Award Recognition</h3>
+          <p class="gallery-caption">Honored at the Summit 2026 stage for digital execution and web/SEO growth impact.</p>
+          <div class="gallery-meta-row">
+            <span><i class="fa-solid fa-location-dot"></i> Islamabad, Pakistan</span>
+            <span><i class="fa-regular fa-calendar"></i> 2026</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2: Add Your 2nd Event / Photo -->
+      <article class="gallery-card card-emerald" onclick="openLightbox(this)">
+        <div class="gallery-img-wrap">
+          <img src="assets/images/gallery/event-2.jpg" alt="Tech Conference &amp; Networking" loading="lazy" onerror="this.onerror=null; this.src='assets/images/profile.jpg';">
+          <span class="gallery-badge badge-emerald"><i class="fa-solid fa-microphone-lines"></i> EVENT</span>
+        </div>
+        <div class="gallery-card-body">
+          <h3>Industry Summit &amp; Networking</h3>
+          <p class="gallery-caption">Connecting with founders, engineers, and agency leads on performance &amp; SEO/AEO.</p>
+          <div class="gallery-meta-row">
+            <span><i class="fa-solid fa-location-dot"></i> Islamabad / Lahore</span>
+            <span><i class="fa-regular fa-calendar"></i> 2026</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3: Add Your 3rd Event / Photo -->
+      <article class="gallery-card card-cyan" onclick="openLightbox(this)">
+        <div class="gallery-img-wrap">
+          <img src="assets/images/gallery/event-3.jpg" alt="Team Leadership &amp; Delivery Milestone" loading="lazy" onerror="this.onerror=null; this.src='assets/images/profile.jpg';">
+          <span class="gallery-badge badge-cyan"><i class="fa-solid fa-users"></i> MILESTONE</span>
+        </div>
+        <div class="gallery-card-body">
+          <h3>Agency Team &amp; Client Delivery</h3>
+          <p class="gallery-caption">Leading web &amp; technical SEO delivery pods for international brands.</p>
+          <div class="gallery-meta-row">
+            <span><i class="fa-solid fa-location-dot"></i> Remote / Hybrid</span>
+            <span><i class="fa-regular fa-calendar"></i> 2025–2026</span>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <footer class="site-mini-footer">
+      <span class="footer-copy">&copy; 2026 Mohsin Waheed. Engineered with clean code &amp; speed.</span>
+      <div class="footer-links">
+        <a href="/">Portfolio</a>
+        <a href="/works">Works</a>
+        <a href="https://www.linkedin.com/in/mohsinnwaheed/" target="_blank">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div class="gallery-lightbox" id="galleryLightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close Preview">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="Preview">
+      <div class="lightbox-caption">
+        <h4 id="lightboxTitle"></h4>
+        <p id="lightboxMeta"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openLightbox(card) {
+      const img = card.querySelector('img');
+      const title = card.querySelector('h3').textContent;
+      const meta = card.querySelector('.gallery-meta-row').innerText;
+
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxMeta').textContent = meta;
+      document.getElementById('galleryLightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(e) {
+      if (e && e.target.id !== 'galleryLightbox' && !e.target.closest('.lightbox-close')) return;
+      document.getElementById('galleryLightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('galleryLightbox').classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
+</body>
+</html>
