@@ -2104,18 +2104,54 @@ body {
 
 @media (max-width: 768px) {
   body {
-    padding: 14px 10px 80px 10px;
+    padding: 14px 10px 100px 10px;
   }
 
   .ryancv-content-card {
-    padding: 20px 15px;
+    padding: 22px 16px 96px 16px;
   }
 
-  .services-grid, 
-  .telemetry-benchmark-grid, 
-  .contact-channels-grid, 
+  /* 1. Hero Heading & Highlight Pill Fix */
+  .hero-main-title {
+    font-size: 21px;
+    line-height: 1.45;
+  }
+
+  .pill-highlight-text {
+    display: inline-block;
+    font-size: 16px;
+    line-height: 1.3;
+    padding: 3px 12px;
+    margin: 4px 0;
+    border-radius: 12px;
+    white-space: normal;
+  }
+
+  /* 2. Stats Row: Clean 2x2 Grid Instead of Vertical Stack */
+  .hero-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 10px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+
+  .stat-counter-cell {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .counter-num {
+    font-size: 22px;
+  }
+
+  .counter-lbl {
+    font-size: 10.5px;
+  }
+
+  .services-grid,
+  .telemetry-benchmark-grid,
+  .contact-channels-grid,
   .form-row-2,
-  .hero-stats-row,
   .dual-columns-wrapper {
     grid-template-columns: 1fr;
   }
@@ -2132,7 +2168,11 @@ body {
     border-left: 1.5px dashed rgba(255, 255, 255, 0.25);
   }
 
-  .node-standard, .node-highlighted, .node-highlighted-blue, .node-highlighted-emerald, .node-highlighted-purple {
+  .node-standard,
+  .node-highlighted,
+  .node-highlighted-blue,
+  .node-highlighted-emerald,
+  .node-highlighted-purple {
     width: 100%;
   }
 
@@ -2155,18 +2195,64 @@ body {
     height: 90px;
   }
 
+  /* 3. Bottom Mobile Nav Dock: Show Labels + Highlighted Active Border */
+  .ryancv-nav-dock {
+    bottom: 12px;
+    padding: 6px 10px;
+    gap: 4px;
+    max-width: calc(100vw - 20px);
+    background: rgba(11, 17, 32, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  }
+
   .nav-tab-btn {
-    width: 42px;
-    height: 42px;
+    width: auto;
+    min-width: 56px;
+    height: 48px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    gap: 3px;
+  }
+
+  .nav-tab-btn i {
+    font-size: 14px;
   }
 
   .nav-tab-btn span {
-    display: none;
+    display: block;
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    line-height: 1;
   }
 
-  .pill-highlight-text {
-    display: inline;
-    padding: 1px 8px;
+  .nav-tab-btn.active-tab {
+    border: 1.5px solid var(--accent-emerald);
+    background: rgba(16, 185, 129, 0.16);
+    animation: mobileTabGlow 2.2s ease-in-out infinite;
+  }
+
+  @keyframes mobileTabGlow {
+    0%, 100% {
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.25);
+    }
+    50% {
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.55);
+    }
+  }
+
+  .dock-sep-line {
+    height: 28px;
+    margin: 0 2px;
+  }
+
+  .dock-theme-btn {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
   }
 }
 /* ==================== UPGRADED PORTFOLIO / WORKS TAB ==================== */
